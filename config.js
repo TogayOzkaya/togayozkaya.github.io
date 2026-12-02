@@ -8,7 +8,7 @@ window.VIZI_CONFIG = {
 
   /* ---------- İLETİŞİM ---------- */
   contact: {
-    email: "ozkayatogayyalcin@gmail.com",
+    email: "ozkayatogayyalcin@gmail.com - eoral226@gmail.com",
     phone: "+90 533 681 76 51",
     whatsapp: "905336817651",          // başında + ve boşluk olmadan
     instagram: "",                      // örn: "https://instagram.com/vizi"  (boşsa gizlenir)
