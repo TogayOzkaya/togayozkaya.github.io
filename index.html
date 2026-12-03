@@ -583,7 +583,7 @@ function startVideo(src, poster){
   v.muted = true; v.loop = true; v.playsInline = true;
   if(poster) v.poster = poster;
   v.src = src;
-  v.addEventListener("error", ()=>{ v.remove(); startPlaceholder(); });
+  v.addEventListener("error", ()=>{ v.remove(); const s=vf.querySelector(".snd"); if(s) s.remove(); vf._snd=null; startPlaceholder(); });
   vf.insertBefore(v, vf.firstChild);
   const p = v.play(); if(p && p.catch) p.catch(()=>{});
   const b = el("button",{class:"snd",type:"button"});
@@ -592,7 +592,31 @@ function startVideo(src, poster){
   vf.append(b); upd();
   vf._snd = upd;
 }
-if(C.showreel && C.showreel.src) startVideo(C.showreel.src, C.showreel.poster); else startPlaceholder();
+function ytId(u){
+  const m = String(u||"").match(/(?:youtu\.be\/|v=|embed\/|shorts\/|live\/)([\w-]{11})/);
+  return m ? m[1] : (/^[\w-]{11}$/.test(u||"") ? u : "");
+}
+function startYouTube(id){
+  const f = el("iframe",{
+    src:"https://www.youtube-nocookie.com/embed/"+id+"?autoplay=1&mute=1&loop=1&playlist="+id+"&controls=0&playsinline=1&rel=0&modestbranding=1&iv_load_policy=3&enablejsapi=1",
+    title:"VİZİ showreel",
+    allow:"autoplay; encrypted-media; picture-in-picture",
+    style:"position:absolute;top:50%;left:50%;width:100%;height:100%;transform:translate(-50%,-50%) scale(1.02);border:0;pointer-events:none"
+  });
+  vf.insertBefore(f, vf.firstChild);
+  let muted = true;
+  const cmd = fn => f.contentWindow && f.contentWindow.postMessage(JSON.stringify({event:"command",func:fn,args:[]}),"*");
+  const b = el("button",{class:"snd",type:"button"});
+  const upd = ()=>{ b.textContent = muted ? T().snd_on : T().snd_off; };
+  b.addEventListener("click", ()=>{ muted=!muted; cmd(muted?"mute":"unMute"); if(!muted) cmd("playVideo"); upd(); });
+  vf.append(b); upd();
+  vf._snd = upd;
+}
+const S = C.showreel || {};
+const yid = ytId(S.youtube);
+if(yid) startYouTube(yid);
+else if(S.src) startVideo(S.src, S.poster);
+else startPlaceholder();
 
 const t0 = performance.now();
 function pad(n){ return String(n).padStart(2,"0"); }
