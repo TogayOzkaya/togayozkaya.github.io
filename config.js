@@ -24,7 +24,8 @@ window.VIZI_CONFIG = {
      poster : video yüklenene kadar görünen kare. Örn: "assets/showreel-poster.jpg"
      Boş bırakırsanız sitede canlı bir yer tutucu animasyon görünür. */
   showreel: {
-    src: "assets/showreel.mp4",
+    youtube: "https://youtu.be/0VaE77HrRlA",   // YouTube linki (liste dışı olabilir). Doluysa src yerine bu oynar.
+    src: "",
     poster: ""
   },
 
