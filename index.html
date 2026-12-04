@@ -225,6 +225,7 @@ nav a:hover{color:var(--bone);border-color:var(--rec)}
 .ct-links{display:grid;gap:18px}
 .ct-links a.big{font-family:var(--display);font-size:clamp(1rem,2.4vw,1.6rem);font-weight:300;border-bottom:1px solid var(--line);padding-bottom:16px;display:flex;justify-content:space-between;gap:16px;word-break:break-all;transition:color .2s,border-color .2s}
 .ct-links a.big:hover{color:var(--rec);border-color:var(--rec)}
+.ct-links a.big .nm{display:block;margin-top:6px;font-family:var(--mono);font-size:.7rem;font-weight:400;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);word-break:normal}
 .soc{display:flex;gap:10px;flex-wrap:wrap}
 footer{border-top:1px solid var(--line);padding:28px 0 40px}
 .foot{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:center}
@@ -410,7 +411,7 @@ footer{border-top:1px solid var(--line);padding:28px 0 40px}
   </div>
 </div>
 
-<script src="config.js?v=20261204"></script>
+<script src="config.js?v=20261204b"></script>
 <script>
 (function(){
 "use strict";
@@ -1010,7 +1011,14 @@ function renderWizard(){
 function renderContact(){
   const box = $("#ctLinks"); box.textContent="";
   if(CT.email) box.append(el("a",{class:"big",href:"mailto:"+CT.email},[ el("span",{text:CT.email}), el("span",{text:"↗"}) ]));
-  if(CT.phone) box.append(el("a",{class:"big",href:"tel:"+CT.phone.replace(/\s/g,"")},[ el("span",{text:CT.phone}), el("span",{text:"↗"}) ]));
+  const phones = Array.isArray(CT.phones) ? CT.phones : (CT.phone ? [{number:CT.phone}] : []);
+  phones.forEach(p=>{
+    if(!p || !p.number) return;
+    box.append(el("a",{class:"big",href:"tel:"+p.number.replace(/\s/g,"")},[
+      el("span",{},[ el("span",{text:p.number}), p.name ? el("span",{class:"nm",text:p.name}) : "" ]),
+      el("span",{text:"↗"})
+    ]));
+  });
   const soc = el("div",{class:"soc"});
   [["instagram","Instagram"],["youtube","YouTube"],["vimeo","Vimeo"],["linkedin","LinkedIn"]].forEach(([k,l])=>{
     if(CT[k]) soc.append(el("a",{class:"btn ghost sm",href:CT[k],target:"_blank",rel:"noopener",text:l+" ↗"}));
