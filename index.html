@@ -311,7 +311,7 @@ html.cc input,html.cc textarea,html.cc select{cursor:text!important}
 .cur.btn-h .d{transform:scale(.6)}
 .cur.lbl .r{transform:scale(1);opacity:1}
 .cur.lbl .d{transform:scale(0)}
-.cur.lbl.sm .r{transform:scale(.85);background:transparent;backdrop-filter:none;-webkit-backdrop-filter:none}
+.cur.lbl.sm .r{transform:scale(.64);background:transparent;backdrop-filter:none;-webkit-backdrop-filter:none}
 .cur.off .d,.cur.off .r{opacity:0}
 /* 7 · süreç film şeridi */
 .reel{position:relative;height:12px;margin-bottom:18px;background:repeating-linear-gradient(90deg,var(--line) 0 12px,transparent 12px 24px)}
@@ -1448,7 +1448,7 @@ addEventListener("pointermove", e=>{ if(e.pointerType==="mouse"){ MX=e.clientX; 
     else if(t.closest("#vf") && !t.closest(".snd")) cls="off";
     else if(t.closest(".card")){ cls="lbl"; text=T().cur_watch; }
     else if(t.closest(".bts-item:not(.ph)")){ cls="lbl"; text=T().cur_view; }
-    else if(t.closest("#ps")){ cls="lbl sm"; text=T().cur_click; }
+    else if(t.closest("#ps")){ cls="lbl sm"; }
     else if(t.closest("a,button,label,[role=button]")) cls="btn-h";
     const c="cur"+(cls?" "+cls:"");
     if(cur.className!==c) cur.className=c;
