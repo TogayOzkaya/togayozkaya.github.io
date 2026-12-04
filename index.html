@@ -92,13 +92,13 @@ nav a:hover{color:var(--bone);border-color:var(--rec)}
 .ps canvas{position:absolute;inset:0;width:100%;height:100%}
 .ps-cap{position:absolute;left:0;right:0;bottom:0;display:grid;gap:10px;pointer-events:none}
 .ps-cap .t{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
-.ps-cap .t b{font-family:var(--mono);font-size:.72rem;letter-spacing:.08em;color:var(--rec);font-weight:500}
+.ps-cap .t b{font-family:var(--mono);font-size:.72rem;letter-spacing:.08em;color:var(--psc,var(--rec));font-weight:500;transition:color .6s}
 .ps-cap .t strong{font-family:var(--display);font-weight:500;font-size:1rem}
 .ps-cap .t span{color:var(--mute);font-size:.92rem}
 .ps-bars{display:flex;gap:6px}
 .ps-bars i{flex:1;height:2px;background:var(--line);position:relative;overflow:hidden}
 .ps-bars i.done{background:rgba(238,242,251,.5)}
-.ps-bars i.on::after{content:"";position:absolute;inset:0;background:var(--bone);transform-origin:left;animation:psbar var(--psd,4600ms) linear forwards}
+.ps-bars i.on::after{content:"";position:absolute;inset:0;background:var(--psc,var(--bone));transform-origin:left;animation:psbar var(--psd,4600ms) linear forwards}
 .ps-hint{font-size:.64rem}
 @keyframes psbar{from{transform:scaleX(0)}to{transform:scaleX(1)}}
 
@@ -661,6 +661,21 @@ const PS = (function(){
   const G = 240, DUR = 4600;
   let W=0,H=0,S=0,cx=0,cy=0,K=0,cur=0,timer=0,last=0,rz=0,mouse=null,inView=true;
   let parts=[], shapes=[];
+  /* her şeklin rengi: [ana renk, ikincil ton] — sıra: logo, tanıtım, reklam, etkinlik, sosyal medya */
+  const PAL = [
+    [[238,242,251],[255,255,255]],
+    [[255,77,46],[255,160,130]],
+    [[255,184,64],[255,226,160]],
+    [[150,128,255],[206,194,255]],
+    [[52,214,236],[170,240,250]]
+  ];
+  const RING = [154,166,194];
+  let col = PAL[0][0].slice(), acc = PAL[0][1].slice();
+  function tint(f){
+    const t=PAL[cur]||PAL[0];
+    for(let i=0;i<3;i++){ col[i]+=(t[0][i]-col[i])*f; acc[i]+=(t[1][i]-acc[i])*f; }
+  }
+  const rgba = (c,a)=> "rgba("+(c[0]|0)+","+(c[1]|0)+","+(c[2]|0)+","+a.toFixed(3)+")";
   const pad2 = n=> String(n).padStart(2,"0");
 
   function sample(draw, step){
@@ -714,7 +729,7 @@ const PS = (function(){
       x:Math.random()*W, y:Math.random()*H, vx:0, vy:0, tx:0, ty:0,
       ox:(Math.random()-.5)*2.4, oy:(Math.random()-.5)*2.4,
       a:Math.random()*Math.PI*2, rr:1.3+Math.random()*.34, sp:(.5+Math.random()*.9)*0.00008,
-      s:Math.random()<.16?2.1:1.4, warm:Math.random()<.3, ring:true
+      s:Math.random()<.16?2.1:1.4, warm:Math.random()<.3, ring:true, h:0
     });
     K=Math.round(n*0.6);
   }
@@ -739,28 +754,51 @@ const PS = (function(){
   function ringPos(p){ return [cx+Math.cos(p.a)*S*p.rr, cy+Math.sin(p.a)*S*p.rr*0.94]; }
   function draw(){
     ctx.clearRect(0,0,W,H);
+    const c=[0,0,0];
     for(const p of parts){
-      ctx.fillStyle = p.ring ? "rgba(154,166,194,.36)" : ((p.warm && cur>0) ? "rgba(255,77,46,.95)" : "rgba(238,242,251,.92)");
-      ctx.fillRect(p.x-p.s/2,p.y-p.s/2,p.s,p.s);
+      const h=p.h, base = p.ring ? RING : (p.warm ? acc : col);
+      let al = p.ring ? .36 : .9;
+      for(let i=0;i<3;i++){
+        let v = base[i];
+        if(p.ring && h>0.01) v += (col[i]-v)*h;      /* halkadaki nokta imleçle şeklin rengini alır */
+        c[i] = v + (255-v)*h*.3;                     /* imlece yakın nokta daha açık ve parlak */
+      }
+      al += (1-al)*h;
+      const s = p.s*(1+h*1.6);
+      ctx.fillStyle = rgba(c,al);
+      ctx.fillRect(p.x-s/2,p.y-s/2,s,s);
     }
+    /* parlama katmanı: yalnızca imlece yakın noktalar */
+    ctx.globalCompositeOperation = "lighter";
+    for(const p of parts){
+      if(p.h<0.06) continue;
+      ctx.fillStyle = rgba(p.ring ? col : (p.warm ? acc : col), .26*p.h);
+      ctx.beginPath(); ctx.arc(p.x,p.y,1.5+p.h*6,0,7); ctx.fill();
+    }
+    ctx.globalCompositeOperation = "source-over";
   }
   function physics(t,dt){
-    const R=Math.max(60,S*0.5), R2=R*R;
+    const R=Math.max(60,S*0.5), R2=R*R, RG=R*1.5, RG2=RG*RG;
     for(const p of parts){
       let tx,ty;
       if(p.ring){ p.a+=p.sp*dt; [tx,ty]=ringPos(p); }
       else { tx=p.tx+p.ox+Math.sin(t*0.0011+p.a)*1.2; ty=p.ty+p.oy+Math.cos(t*0.0013+p.a)*1.2; }
       p.vx+=(tx-p.x)*0.035; p.vy+=(ty-p.y)*0.035;
+      let hT=0;
       if(mouse){
         const dx=p.x-mouse.x, dy=p.y-mouse.y, d2=dx*dx+dy*dy;
-        if(d2<R2 && d2>0.01){ const d=Math.sqrt(d2), f=(1-d/R)*3.4; p.vx+=dx/d*f; p.vy+=dy/d*f; }
+        if(d2<RG2){
+          const d=Math.sqrt(d2)||0.01; hT=1-d/RG;
+          if(d2<R2){ const f=(1-d/R)*3.4; p.vx+=dx/d*f; p.vy+=dy/d*f; }
+        }
       }
+      p.h += (hT-p.h)*0.14;
       p.vx*=0.84; p.vy*=0.84; p.x+=p.vx; p.y+=p.vy;
     }
   }
   function snap(){
-    for(const p of parts){ if(p.ring){ [p.x,p.y]=ringPos(p); } else { p.x=p.tx+p.ox; p.y=p.ty+p.oy; } p.vx=p.vy=0; }
-    draw();
+    for(const p of parts){ if(p.ring){ [p.x,p.y]=ringPos(p); } else { p.x=p.tx+p.ox; p.y=p.ty+p.oy; } p.vx=p.vy=0; p.h=0; }
+    tint(1); draw();
   }
   function caption(){
     if(!shapes.length) return;
@@ -772,6 +810,7 @@ const PS = (function(){
     for(let i=0;i<shapes.length;i++) bars.append(el("i",{class: i===cur ? "on" : (i<cur ? "done" : "")}));
     $("#psHint").textContent = t.ps_hint;
     stage.style.setProperty("--psd", DUR+"ms");
+    stage.style.setProperty("--psc", "rgb("+(PAL[cur]||PAL[0])[0].join(",")+")");
     stage.setAttribute("aria-label", t.ps_aria);
   }
   function go(n){
@@ -784,7 +823,7 @@ const PS = (function(){
     const dt=Math.min(48,t-(last||t)); last=t;
     if(inView && !document.hidden){
       timer+=dt; if(timer>=DUR) go(cur+1);
-      physics(t,dt); draw();
+      tint(Math.min(1,dt*0.004)); physics(t,dt); draw();
     }
     requestAnimationFrame(loop);
   }
