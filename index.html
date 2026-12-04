@@ -234,6 +234,41 @@ footer{border-top:1px solid var(--line);padding:clamp(32px,5vw,56px) 0 28px}
 .mega>img{opacity:.07}
 .mega img{width:100%;height:auto}
 
+/* ---------- biz kimiz ---------- */
+.about-in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(28px,6vw,96px);align-items:start;margin-bottom:clamp(56px,9vw,112px)}
+.about-in h2{margin-top:14px}
+.about-in p{color:var(--mute);font-size:1.05rem;max-width:46ch;margin-top:22px}
+.team{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.member{position:relative;border-radius:6px;overflow:hidden;background-color:var(--surf);aspect-ratio:4/5;isolation:isolate}
+.member img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:grayscale(.25);transition:transform .6s cubic-bezier(.2,.7,.2,1),filter .4s;z-index:-2}
+.member:hover img{transform:scale(1.04);filter:none}
+.member .ini{position:absolute;inset:0;display:grid;place-items:center;font-family:var(--display);font-weight:700;font-size:clamp(3rem,7vw,4.6rem);color:transparent;-webkit-text-stroke:1px rgba(238,242,251,.35);z-index:-1}
+.member::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(3,8,22,.9),transparent 55%);z-index:-1}
+.member .cap{position:absolute;left:0;right:0;bottom:0;padding:18px 20px}
+.member h3{font-size:1.1rem;font-weight:500}
+.member .mono{display:block;margin-top:6px}
+.bts-head{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:18px}
+.bts-head h3{font-size:clamp(1.2rem,2.4vw,1.7rem);margin-top:10px}
+.bts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:clamp(130px,15vw,210px);grid-auto-flow:dense;gap:10px}
+.bts-item{position:relative;display:block;width:100%;height:100%;border-radius:4px;overflow:hidden;background-color:var(--surf);text-align:left}
+.bts-item.wide{grid-column:span 2}
+.bts-item.tall{grid-row:span 2}
+.bts-item img{width:100%;height:100%;object-fit:cover;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+.bts-item:hover img{transform:scale(1.05)}
+.bts-item::after{content:"";position:absolute;inset:0;border:1px solid rgba(238,242,251,.08);border-radius:4px;pointer-events:none}
+.bts-item .fn{position:absolute;top:8px;right:10px;font-family:var(--mono);font-size:.6rem;letter-spacing:.1em;color:rgba(238,242,251,.75)}
+.bts-item .bc{position:absolute;left:10px;right:10px;bottom:8px;font-size:.82rem;color:var(--bone);text-shadow:0 1px 8px rgba(0,0,0,.7)}
+.bts-item.ph{display:grid;place-items:center;font-family:var(--mono);font-size:.64rem;letter-spacing:.1em;text-transform:uppercase;color:rgba(238,242,251,.55)}
+.lb{position:fixed;inset:0;z-index:130;display:none;align-items:center;justify-content:center;padding:var(--gut);background:rgba(3,8,22,.92);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.lb.open{display:flex}
+.lb figure{display:grid;gap:12px;max-width:min(1100px,100%)}
+.lb img{max-width:100%;max-height:80vh;object-fit:contain;border-radius:4px;margin:0 auto}
+.lb figcaption{display:flex;justify-content:space-between;gap:12px;color:var(--mute);font-size:.9rem}
+.lb-nav{position:absolute;top:50%;transform:translateY(-50%);width:46px;height:46px;border-radius:50%;background:rgba(5,12,31,.7);border:1px solid var(--line);font-size:1.1rem;z-index:2}
+.lb-nav.p{left:12px}
+.lb-nav.n{right:12px}
+.lb-nav:hover{background:var(--rec);border-color:var(--rec)}
+
 /* ---------- etkileşim katmanı ---------- */
 /* 1 · vizör imleci */
 .vf-blur{position:absolute;inset:0;z-index:1;pointer-events:none;backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);opacity:0;transition:opacity .35s;-webkit-mask-image:radial-gradient(circle 375px at var(--mx,50%) var(--my,50%),transparent 55%,#000 100%);mask-image:radial-gradient(circle 375px at var(--mx,50%) var(--my,50%),transparent 55%,#000 100%)}
@@ -344,11 +379,16 @@ html.cc input,html.cc textarea,html.cc select{cursor:text!important}
   .svc-row .go{grid-row:1;grid-column:3}
   .steps{grid-template-columns:1fr 1fr}
   .vis-in,.ct{grid-template-columns:1fr}
+  .about-in{grid-template-columns:1fr}
+  .bts{grid-template-columns:repeat(2,minmax(0,1fr))}
   .hero-top{grid-template-columns:1fr}
   .hero h1{font-size:clamp(1.9rem,8vw,3.6rem)}
   .ps{max-width:520px;margin:0 auto}
 }
 @media(max-width:640px){
+  .team{gap:10px}
+  .member .cap{padding:12px 12px}
+  .member h3{font-size:.92rem}
   .grid{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;margin:0 calc(var(--gut) * -1);padding:4px var(--gut) 8px;scrollbar-width:none;overscroll-behavior-x:contain}
   .grid::-webkit-scrollbar{display:none}
   .grid .card{flex:0 0 84%;scroll-snap-align:center}
@@ -378,6 +418,7 @@ html.cc input,html.cc textarea,html.cc select{cursor:text!important}
       <a href="#work" data-i="nav_work"></a>
       <a href="#process" data-i="nav_process"></a>
       <a href="#vision" data-i="nav_vision"></a>
+      <a href="#about" data-i="nav_team"></a>
       <a href="#contact" data-i="nav_contact"></a>
     </nav>
     <div class="lang" role="group" aria-label="Dil / Language">
@@ -472,6 +513,21 @@ html.cc input,html.cc textarea,html.cc select{cursor:text!important}
     </div>
   </section>
 
+  <!-- BİZ KİMİZ -->
+  <section id="about">
+    <div class="wrap">
+      <div class="about-in">
+        <div><span class="mono" data-i="ab_eyebrow"></span><h2 data-i="ab_title"></h2><p id="aboutText"></p></div>
+        <div class="team" id="team"></div>
+      </div>
+      <div class="bts-head">
+        <div><span class="mono" data-i="bts_eyebrow"></span><h3 data-i="bts_title"></h3></div>
+        <p class="note" style="max-width:36ch" data-i="bts_note"></p>
+      </div>
+      <div class="bts" id="bts"></div>
+    </div>
+  </section>
+
   <!-- QUOTE WIZARD -->
   <section id="quote">
     <div class="wrap">
@@ -520,7 +576,7 @@ html.cc input,html.cc textarea,html.cc select{cursor:text!important}
   </div>
 </div>
 
-<script src="config.js?v=20261204b"></script>
+<script src="config.js?v=20261204c"></script>
 <script>
 (function(){
 "use strict";
@@ -536,7 +592,10 @@ tr:{
  hero_sub:"VİZİ; tanıtım, reklam ve etkinlik çekimlerini sosyal medya yönetimiyle tek ekipte buluşturan bir görsel iletişim stüdyosu.",
  hero_btn1:"Çalışmalarımız", hero_btn2:"Projeni anlat",
  ph_note:"Showreel burada oynayacak", snd_on:"Sesi aç", snd_off:"Sesi kapat",
- ps_logo:"Vizyonu görünür kılıyoruz", ps_aria:"Sıradaki hizmeti göster", ps_hint:"Noktaların üzerinde gezin · tıklayınca sıradakine geçer", cur_watch:"İzle", cur_click:"Tıkla",
+ ps_logo:"Vizyonu görünür kılıyoruz", ps_aria:"Sıradaki hizmeti göster", ps_hint:"Noktaların üzerinde gezin · tıklayınca sıradakine geçer", cur_watch:"İzle", cur_click:"Tıkla", cur_view:"Büyüt",
+ nav_team:"Biz kimiz", ab_eyebrow:"Biz kimiz", ab_title:"Kameranın arkasındakiler.",
+ ab_text:"VİZİ'nin arkasında, fikri ilk konuşmadan son kurgu karesine kadar takip eden küçük ve çevik bir ekip var. Çekimde kamerayı, ışığı ve markanızın hikâyesini aynı özenle taşıyoruz.",
+ bts_eyebrow:"Sahne arkası", bts_title:"Çekimden kareler", bts_note:"Setteyken çektiğimiz, işin mutfağını gösteren fotoğraflar.", bts_soon:"Fotoğraf yakında",
  svc_eyebrow:"Hizmetler", svc_title:"Fikirden yayına, tek ekip.",
  svc_note:"Bir hizmete tıklayın, teklif formu o seçimle açılsın.",
  svc:[
@@ -591,7 +650,10 @@ en:{
  hero_sub:"VİZİ is a visual communication studio that brings promo, advertising and event filming together with social media management in one team.",
  hero_btn1:"Our work", hero_btn2:"Tell us your project",
  ph_note:"Showreel plays here", snd_on:"Sound on", snd_off:"Sound off",
- ps_logo:"We make vision visible", ps_aria:"Show the next service", ps_hint:"Move over the dots · click for the next one", cur_watch:"Watch", cur_click:"Click",
+ ps_logo:"We make vision visible", ps_aria:"Show the next service", ps_hint:"Move over the dots · click for the next one", cur_watch:"Watch", cur_click:"Click", cur_view:"View",
+ nav_team:"About", ab_eyebrow:"About us", ab_title:"The people behind the camera.",
+ ab_text:"Behind VİZİ is a small, agile team that follows each idea from the first conversation to the final frame of the edit. On set we carry the camera, the light and your brand's story with the same care.",
+ bts_eyebrow:"Behind the scenes", bts_title:"Frames from the shoot", bts_note:"Photos taken on set, showing how the work gets made.", bts_soon:"Photo coming soon",
  svc_eyebrow:"Services", svc_title:"Idea to publish, one team.",
  svc_note:"Click a service and the quote form opens with it selected.",
  svc:[
@@ -1206,6 +1268,62 @@ function renderContact(){
   if(soc.children.length) box.append(soc);
 }
 
+/* ===================== BİZ KİMİZ ===================== */
+const TEAM = C.team || [], BTS = C.bts || [];
+const BTS_PAT = ["wide","","","","","wide"];
+const initials = n=> String(n||"").split(/\s+/).filter(Boolean).map(w=>w[0]).slice(0,2).join("").toLocaleUpperCase("tr");
+function renderAbout(){
+  $("#aboutText").textContent = pick(C.about) || T().ab_text;
+  const tm=$("#team"); tm.textContent="";
+  TEAM.forEach((p,i)=>{
+    const card=el("article",{class:"member"+(p.photo?"":" g"+((i+1)%4))});
+    if(p.photo) card.append(el("img",{src:p.photo,alt:p.name||"",loading:"lazy"}));
+    else card.append(el("span",{class:"ini","aria-hidden":"true",text:initials(p.name)}));
+    const role=pick(p.role);
+    card.append(el("div",{class:"cap"},[ el("h3",{text:p.name||""}), role ? el("span",{class:"mono",text:role}) : "" ]));
+    tm.append(card);
+  });
+  tm.hidden = !TEAM.length;
+  const g=$("#bts"); g.textContent="";
+  const list = BTS.length ? BTS : [null,null,null,null,null,null];
+  list.forEach((x,i)=>{
+    const size = (x && typeof x.size==="string") ? x.size : BTS_PAT[i%BTS_PAT.length];
+    const fn = "BTS "+pad(i+1);
+    if(!x || !x.src){
+      g.append(el("div",{class:"bts-item ph g"+(i%4)+(size?" "+size:"")},[ el("span",{class:"fn",text:fn}), el("span",{text:T().bts_soon}) ]));
+      return;
+    }
+    const cap=pick(x.caption);
+    const it=el("button",{class:"bts-item"+(size?" "+size:""),type:"button","aria-label":cap||fn},[
+      el("img",{src:x.src,alt:cap||"",loading:"lazy"}), el("span",{class:"fn",text:fn}), cap ? el("span",{class:"bc",text:cap}) : ""
+    ]);
+    it.addEventListener("click", ()=> openLb(i));
+    g.append(it);
+  });
+}
+/* sahne arkası fotoğrafları için büyük görüntüleyici */
+const lbImg=el("img",{alt:""}), lbCap=el("span"), lbNum=el("span",{class:"mono"});
+const lbX=el("button",{class:"mx",type:"button",text:"×"}), lbP=el("button",{class:"lb-nav p",type:"button","aria-label":"←",text:"←"}), lbN=el("button",{class:"lb-nav n",type:"button","aria-label":"→",text:"→"});
+const lb=el("div",{class:"lb",role:"dialog","aria-modal":"true"},[ lbX, lbP, el("figure",{},[ lbImg, el("figcaption",{},[lbCap,lbNum]) ]), lbN ]);
+document.body.append(lb);
+let lbIdx=-1, lbLast=null;
+function showLb(i){
+  const x=BTS[i]; if(!x || !x.src) return;
+  lbIdx=i; lbImg.src=x.src; lbImg.alt=pick(x.caption)||""; lbCap.textContent=pick(x.caption)||"";
+  lbNum.textContent="BTS "+pad(i+1)+" / "+pad(BTS.length);
+}
+function openLb(i){ lbLast=document.activeElement; showLb(i); lb.classList.add("open"); lbX.setAttribute("aria-label",T().close); lbX.focus(); }
+function closeLb(){ lb.classList.remove("open"); lbIdx=-1; if(lbLast && lbLast.focus) lbLast.focus(); }
+function stepLb(d){ if(lbIdx<0) return; let j=lbIdx; for(let k=0;k<BTS.length;k++){ j=(j+d+BTS.length)%BTS.length; if(BTS[j] && BTS[j].src){ showLb(j); return; } } }
+lbX.addEventListener("click", closeLb);
+lbP.addEventListener("click", ()=> stepLb(-1));
+lbN.addEventListener("click", ()=> stepLb(1));
+lb.addEventListener("click", e=>{ if(e.target===lb) closeLb(); });
+addEventListener("keydown", e=>{ if(lbIdx<0) return; if(e.key==="Escape") closeLb(); else if(e.key==="ArrowRight") stepLb(1); else if(e.key==="ArrowLeft") stepLb(-1); });
+let lbSx=null;
+lb.addEventListener("touchstart", e=>{ lbSx=e.touches[0].clientX; }, {passive:true});
+lb.addEventListener("touchend", e=>{ if(lbSx==null) return; const dx=e.changedTouches[0].clientX-lbSx; lbSx=null; if(Math.abs(dx)>50) stepLb(dx<0?1:-1); });
+
 /* ===================== ETKİLEŞİMLER ===================== */
 const FINE = matchMedia("(hover:hover) and (pointer:fine)").matches && !reduce;
 const lerp = (a,b,f)=> a+(b-a)*f;
@@ -1327,6 +1445,7 @@ addEventListener("pointermove", e=>{ if(e.pointerType==="mouse"){ MX=e.clientX; 
     if(!t || !t.closest || t.closest("input,textarea,select")) cls="off";
     else if(t.closest("#vf") && !t.closest(".snd")) cls="off";
     else if(t.closest(".card")){ cls="lbl"; text=T().cur_watch; }
+    else if(t.closest(".bts-item:not(.ph)")){ cls="lbl"; text=T().cur_view; }
     else if(t.closest("#ps")){ cls="lbl sm"; text=T().cur_click; }
     else if(t.closest("a,button,label,[role=button]")) cls="btn-h";
     const c="cur"+(cls?" "+cls:"");
@@ -1624,7 +1743,7 @@ function applyLang(){
   document.documentElement.lang = lang;
   $$("[data-i]").forEach(n=>{ const v=T()[n.getAttribute("data-i")]; if(typeof v==="string") n.textContent=v; });
   $$(".lang button").forEach(b=> b.setAttribute("aria-pressed", String(b.dataset.lang===lang)));
-  renderMarquee(); renderServices(); renderFilters(); renderGrid(); renderProcess(); renderEq(); renderWizard(); renderContact();
+  renderMarquee(); renderServices(); renderFilters(); renderGrid(); renderProcess(); renderEq(); renderAbout(); renderWizard(); renderContact();
   if(phNote) phNote.textContent = T().ph_note;
   if(PS) PS.caption();
   if(SVCPV) SVCPV.rebuild();
