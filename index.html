@@ -58,10 +58,10 @@ nav a:hover{color:var(--bone);border-color:var(--rec)}
 
 /* ---------- hero ---------- */
 .hero{padding:clamp(36px,6vw,72px) 0 clamp(48px,7vw,96px)}
-.hero h1{font-size:clamp(1.9rem,6.4vw,5.6rem);letter-spacing:-.035em;font-weight:500;margin:14px 0 20px}
+.hero h1{font-size:clamp(1.9rem,4.4vw,4rem);letter-spacing:-.035em;font-weight:500;margin:14px 0 20px}
 .hero h1 span{display:block}
 .hero h1 .dim{color:transparent;-webkit-text-stroke:1.5px var(--bone)}
-.hero-top{display:flex;justify-content:space-between;align-items:flex-end;gap:28px;flex-wrap:wrap}
+.hero-top{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);align-items:center;gap:clamp(24px,4vw,64px)}
 .hero-copy{max-width:420px;color:var(--mute);font-size:1.02rem}
 .hero-cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px}
 .vf{position:relative;margin-top:clamp(28px,4vw,48px);aspect-ratio:16/9;max-height:78vh;width:100%;background:#020612;border-radius:6px;overflow:hidden;isolation:isolate}
@@ -85,6 +85,22 @@ nav a:hover{color:var(--bone);border-color:var(--rec)}
 .snd{position:absolute;z-index:3;right:clamp(26px,4.6vw,60px);bottom:clamp(14px,2.6vw,34px);padding:7px 14px;border:1px solid rgba(238,242,251,.6);border-radius:99px;font-family:var(--mono);font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;background:rgba(5,12,31,.5)}
 .snd:hover{background:var(--bone);color:var(--ink)}
 @keyframes blink{50%{opacity:0}}
+
+/* ---------- parçacık vitrini ---------- */
+.ps{position:relative;aspect-ratio:1/0.92;width:100%;max-height:600px;cursor:pointer;touch-action:pan-y;-webkit-tap-highlight-color:transparent;outline-offset:6px}
+.ps::before{content:"";position:absolute;inset:4% 8% 14%;border-radius:50%;background:radial-gradient(circle,rgba(61,107,255,.26) 0,rgba(16,35,77,.16) 46%,transparent 70%);pointer-events:none}
+.ps canvas{position:absolute;inset:0;width:100%;height:100%}
+.ps-cap{position:absolute;left:0;right:0;bottom:0;display:grid;gap:10px;pointer-events:none}
+.ps-cap .t{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
+.ps-cap .t b{font-family:var(--mono);font-size:.72rem;letter-spacing:.08em;color:var(--rec);font-weight:500}
+.ps-cap .t strong{font-family:var(--display);font-weight:500;font-size:1rem}
+.ps-cap .t span{color:var(--mute);font-size:.92rem}
+.ps-bars{display:flex;gap:6px}
+.ps-bars i{flex:1;height:2px;background:var(--line);position:relative;overflow:hidden}
+.ps-bars i.done{background:rgba(238,242,251,.5)}
+.ps-bars i.on::after{content:"";position:absolute;inset:0;background:var(--bone);transform-origin:left;animation:psbar var(--psd,4600ms) linear forwards}
+.ps-hint{font-size:.64rem}
+@keyframes psbar{from{transform:scaleX(0)}to{transform:scaleX(1)}}
 
 /* ---------- marquee ---------- */
 .marq{border-block:1px solid var(--line);overflow:hidden;padding:18px 0;background:var(--surf)}
@@ -225,6 +241,9 @@ footer{border-top:1px solid var(--line);padding:28px 0 40px}
   .svc-row .go{grid-row:1;grid-column:3}
   .steps{grid-template-columns:1fr 1fr}
   .vis-in,.ct{grid-template-columns:1fr}
+  .hero-top{grid-template-columns:1fr}
+  .hero h1{font-size:clamp(1.9rem,8vw,3.6rem)}
+  .ps{max-width:520px;margin:0 auto}
 }
 @media(max-width:640px){
   .steps{grid-template-columns:1fr}
@@ -267,16 +286,20 @@ footer{border-top:1px solid var(--line);padding:28px 0 40px}
   <div class="hero">
     <div class="wrap">
       <div class="hero-top">
-        <div>
+        <div class="hero-l">
           <span class="mono" data-i="hero_eyebrow"></span>
           <h1><span data-i="hero_h1a"></span><span class="dim" data-i="hero_h1b"></span></h1>
-        </div>
-        <div class="hero-copy">
-          <p data-i="hero_sub"></p>
-          <div class="hero-cta">
-            <a class="btn solid" href="#work" data-i="hero_btn1"></a>
-            <a class="btn ghost" href="#quote" data-i="hero_btn2"></a>
+          <div class="hero-copy">
+            <p data-i="hero_sub"></p>
+            <div class="hero-cta">
+              <a class="btn solid" href="#work" data-i="hero_btn1"></a>
+              <a class="btn ghost" href="#quote" data-i="hero_btn2"></a>
+            </div>
           </div>
+        </div>
+        <div class="ps" id="ps" role="button" tabindex="0">
+          <canvas id="psCv" aria-hidden="true"></canvas>
+          <div class="ps-cap" aria-live="polite"><div class="t" id="psT"></div><div class="ps-bars" id="psBars"></div><span class="mono ps-hint" id="psHint"></span></div>
         </div>
       </div>
 
@@ -403,6 +426,7 @@ tr:{
  hero_sub:"VİZİ; tanıtım, reklam ve etkinlik çekimlerini sosyal medya yönetimiyle tek ekipte buluşturan bir görsel iletişim stüdyosu.",
  hero_btn1:"Çalışmalarımız", hero_btn2:"Projeni anlat",
  ph_note:"Showreel burada oynayacak", snd_on:"Sesi aç", snd_off:"Sesi kapat",
+ ps_logo:"Vizyonu görünür kılıyoruz", ps_aria:"Sıradaki hizmeti göster", ps_hint:"Noktaların üzerinde gezin · tıklayınca sıradakine geçer",
  svc_eyebrow:"Hizmetler", svc_title:"Fikirden yayına, tek ekip.",
  svc_note:"Bir hizmete tıklayın, teklif formu o seçimle açılsın.",
  svc:[
@@ -457,6 +481,7 @@ en:{
  hero_sub:"VİZİ is a visual communication studio that brings promo, advertising and event filming together with social media management in one team.",
  hero_btn1:"Our work", hero_btn2:"Tell us your project",
  ph_note:"Showreel plays here", snd_on:"Sound on", snd_off:"Sound off",
+ ps_logo:"We make vision visible", ps_aria:"Show the next service", ps_hint:"Move over the dots · click for the next one",
  svc_eyebrow:"Services", svc_title:"Idea to publish, one team.",
  svc_note:"Click a service and the quote form opens with it selected.",
  svc:[
@@ -625,6 +650,158 @@ function pad(n){ return String(n).padStart(2,"0"); }
   const f = Math.floor(ms/40)%25, s=Math.floor(ms/1000)%60, m=Math.floor(ms/60000)%60, h=Math.floor(ms/3600000)%24;
   if(visible && !reduce) tcEl.textContent = pad(h)+":"+pad(m)+":"+pad(s)+":"+pad(f);
   requestAnimationFrame(tick);
+})();
+
+/* ===================== PARÇACIK VİTRİNİ ===================== */
+const PS = (function(){
+  const stage = $("#ps"), cv = $("#psCv");
+  if(!stage || !cv || !cv.getContext) return null;
+  const ctx = cv.getContext("2d");
+  const G = 240, DUR = 4600;
+  let W=0,H=0,S=0,cx=0,cy=0,K=0,cur=0,timer=0,last=0,rz=0,mouse=null,inView=true;
+  let parts=[], shapes=[];
+  const pad2 = n=> String(n).padStart(2,"0");
+
+  function sample(draw, step){
+    const c=document.createElement("canvas"); c.width=c.height=G;
+    const g=c.getContext("2d");
+    if(!g.roundRect) g.roundRect=(x,y,w,h)=>g.rect(x,y,w,h);
+    g.fillStyle=g.strokeStyle="#fff"; g.lineWidth=13; g.lineCap=g.lineJoin="round";
+    draw(g);
+    const d=g.getImageData(0,0,G,G).data, pts=[];
+    for(let y=0;y<G;y+=step) for(let x=0;x<G;x+=step) if(d[(y*G+x)*4+3]>140) pts.push([(x-G/2)/(G/2),(y-G/2)/(G/2)]);
+    for(let i=pts.length-1;i>0;i--){ const j=Math.random()*(i+1)|0; const t=pts[i]; pts[i]=pts[j]; pts[j]=t; }
+    return pts;
+  }
+  const icons = [
+    g=>{ /* tanıtım: kamera */
+      g.beginPath(); g.roundRect(34,96,124,84,16); g.stroke();
+      g.beginPath(); g.moveTo(158,120); g.lineTo(206,96); g.lineTo(206,180); g.lineTo(158,156); g.closePath(); g.stroke();
+      g.beginPath(); g.arc(70,64,24,0,7); g.stroke();
+      g.beginPath(); g.arc(126,64,24,0,7); g.stroke();
+    },
+    g=>{ /* reklam: megafon */
+      g.beginPath(); g.moveTo(58,98); g.lineTo(148,56); g.lineTo(148,184); g.lineTo(58,142); g.closePath(); g.stroke();
+      g.beginPath(); g.roundRect(30,96,28,48,6); g.stroke();
+      g.beginPath(); g.moveTo(78,150); g.lineTo(92,196); g.stroke();
+      g.beginPath(); g.arc(158,120,36,-0.6,0.6); g.stroke();
+      g.beginPath(); g.arc(158,120,62,-0.5,0.5); g.stroke();
+    },
+    g=>{ /* etkinlik: yıldız */
+      g.beginPath();
+      for(let i=0;i<10;i++){ const r=i%2?40:96, a=-Math.PI/2+i*Math.PI/5; g.lineTo(120+Math.cos(a)*r,128+Math.sin(a)*r); }
+      g.closePath(); g.stroke();
+    },
+    g=>{ /* sosyal medya: kalp */
+      g.beginPath(); g.moveTo(120,198);
+      g.bezierCurveTo(40,142,22,106,36,74); g.bezierCurveTo(52,38,104,36,120,74);
+      g.bezierCurveTo(136,36,188,38,204,74); g.bezierCurveTo(218,106,200,142,120,198);
+      g.closePath(); g.stroke();
+    }
+  ];
+  function buildShapes(done){
+    const list = icons.map(f=> sample(f,3));
+    const fin = logo=>{ shapes=[logo].concat(list); done(); };
+    const img = new Image();
+    img.onload = ()=> fin(sample(g=>{ const w=206, h=w*img.naturalHeight/img.naturalWidth; g.drawImage(img,(G-w)/2,(G-h)/2,w,h); },2));
+    img.onerror = ()=> fin(sample(g=>{ g.font="700 70px 'Arial Black',sans-serif"; g.textAlign="center"; g.textBaseline="middle"; g.fillText("VİZİ",120,120); },2));
+    img.src = "assets/logo-white.png";
+  }
+  function makeParts(n){
+    parts=[];
+    for(let i=0;i<n;i++) parts.push({
+      x:Math.random()*W, y:Math.random()*H, vx:0, vy:0, tx:0, ty:0,
+      ox:(Math.random()-.5)*2.4, oy:(Math.random()-.5)*2.4,
+      a:Math.random()*Math.PI*2, rr:1.3+Math.random()*.34, sp:(.5+Math.random()*.9)*0.00008,
+      s:Math.random()<.16?2.1:1.4, warm:Math.random()<.3, ring:true
+    });
+    K=Math.round(n*0.6);
+  }
+  function retarget(kick){
+    const pts=shapes[cur]; if(!pts||!pts.length) return;
+    for(let i=0;i<parts.length;i++){
+      const p=parts[i];
+      if(i<K){ const q=pts[i%pts.length]; p.tx=cx+q[0]*S; p.ty=cy+q[1]*S; p.ring=false; } else p.ring=true;
+      if(kick){ p.vx+=(Math.random()-.5)*7; p.vy+=(Math.random()-.5)*7; }
+    }
+  }
+  function resize(){
+    const r=cv.getBoundingClientRect(), dpr=Math.min(2,window.devicePixelRatio||1);
+    if(!r.width||!r.height) return;
+    W=r.width; H=r.height; cv.width=Math.round(W*dpr); cv.height=Math.round(H*dpr);
+    ctx.setTransform(dpr,0,0,dpr,0,0);
+    S=Math.min(W,H*0.9)*0.33; cx=W/2; cy=H*0.44;
+    const n=Math.round(Math.min(1300,Math.max(450,W*H/240)));
+    if(parts.length!==n) makeParts(n);
+    retarget(false);
+  }
+  function ringPos(p){ return [cx+Math.cos(p.a)*S*p.rr, cy+Math.sin(p.a)*S*p.rr*0.94]; }
+  function draw(){
+    ctx.clearRect(0,0,W,H);
+    for(const p of parts){
+      ctx.fillStyle = p.ring ? "rgba(154,166,194,.36)" : ((p.warm && cur>0) ? "rgba(255,77,46,.95)" : "rgba(238,242,251,.92)");
+      ctx.fillRect(p.x-p.s/2,p.y-p.s/2,p.s,p.s);
+    }
+  }
+  function physics(t,dt){
+    const R=Math.max(60,S*0.5), R2=R*R;
+    for(const p of parts){
+      let tx,ty;
+      if(p.ring){ p.a+=p.sp*dt; [tx,ty]=ringPos(p); }
+      else { tx=p.tx+p.ox+Math.sin(t*0.0011+p.a)*1.2; ty=p.ty+p.oy+Math.cos(t*0.0013+p.a)*1.2; }
+      p.vx+=(tx-p.x)*0.035; p.vy+=(ty-p.y)*0.035;
+      if(mouse){
+        const dx=p.x-mouse.x, dy=p.y-mouse.y, d2=dx*dx+dy*dy;
+        if(d2<R2 && d2>0.01){ const d=Math.sqrt(d2), f=(1-d/R)*3.4; p.vx+=dx/d*f; p.vy+=dy/d*f; }
+      }
+      p.vx*=0.84; p.vy*=0.84; p.x+=p.vx; p.y+=p.vy;
+    }
+  }
+  function snap(){
+    for(const p of parts){ if(p.ring){ [p.x,p.y]=ringPos(p); } else { p.x=p.tx+p.ox; p.y=p.ty+p.oy; } p.vx=p.vy=0; }
+    draw();
+  }
+  function caption(){
+    if(!shapes.length) return;
+    const t=T(), tt=$("#psT"), bars=$("#psBars");
+    tt.textContent="";
+    if(cur===0) tt.append(el("b",{text:"VİZİ ·"}), el("span",{text:t.ps_logo}));
+    else tt.append(el("b",{text:pad2(cur)+" ·"}), el("strong",{text:t.svc[cur-1].t}));
+    bars.textContent="";
+    for(let i=0;i<shapes.length;i++) bars.append(el("i",{class: i===cur ? "on" : (i<cur ? "done" : "")}));
+    $("#psHint").textContent = t.ps_hint;
+    stage.style.setProperty("--psd", DUR+"ms");
+    stage.setAttribute("aria-label", t.ps_aria);
+  }
+  function go(n){
+    if(!shapes.length) return;
+    cur=(n+shapes.length)%shapes.length; timer=0;
+    retarget(!reduce); caption();
+    if(reduce) snap();
+  }
+  function loop(t){
+    const dt=Math.min(48,t-(last||t)); last=t;
+    if(inView && !document.hidden){
+      timer+=dt; if(timer>=DUR) go(cur+1);
+      physics(t,dt); draw();
+    }
+    requestAnimationFrame(loop);
+  }
+  function point(e){ const r=cv.getBoundingClientRect(); mouse={x:e.clientX-r.left, y:e.clientY-r.top}; }
+  stage.addEventListener("pointermove", point);
+  stage.addEventListener("pointerdown", point);
+  stage.addEventListener("pointerleave", ()=>{ mouse=null; });
+  stage.addEventListener("pointercancel", ()=>{ mouse=null; });
+  stage.addEventListener("pointerup", e=>{ if(e.pointerType!=="mouse") mouse=null; });
+  stage.addEventListener("click", ()=> go(cur+1));
+  stage.addEventListener("keydown", e=>{ if(e.key==="Enter"||e.key===" "){ e.preventDefault(); go(cur+1); } });
+  new IntersectionObserver(es=>{ inView=es[0].isIntersecting; }).observe(stage);
+  addEventListener("resize", ()=>{ clearTimeout(rz); rz=setTimeout(()=>{ resize(); if(reduce) snap(); },120); });
+  buildShapes(()=>{
+    resize(); caption();
+    if(reduce) snap(); else requestAnimationFrame(loop);
+  });
+  return { caption, go };
 })();
 
 /* ===================== MARQUEE ===================== */
@@ -850,6 +1027,7 @@ function applyLang(){
   $$(".lang button").forEach(b=> b.setAttribute("aria-pressed", String(b.dataset.lang===lang)));
   renderMarquee(); renderServices(); renderFilters(); renderGrid(); renderProcess(); renderEq(); renderWizard(); renderContact();
   if(phNote) phNote.textContent = T().ph_note;
+  if(PS) PS.caption();
   if(vf._snd) vf._snd();
   if(modal.classList.contains("open")) $("#mClose").setAttribute("aria-label",T().close);
 }
