@@ -21,6 +21,23 @@ window.VIZI_CONFIG = {
     city: { tr: "", en: "" }            // örn: { tr: "İstanbul", en: "Istanbul" }
   },
 
+  /* ---------- BİZ KİMİZ ----------
+     about : bölümün üstündeki tanıtım metni (boşsa sitedeki hazır metin görünür)
+     team  : ekip. photo: dikey fotoğraf yolu, örn "assets/team/togay.jpg" (4:5 önerilir; boşsa baş harfler görünür)
+             role: unvan, örn { tr: "Yönetmen", en: "Director" } (boşsa görünmez)
+     bts   : çalışırken çekilen fotoğraflar (sahne arkası). Her satır bir fotoğraf:
+             { src: "assets/bts/01.jpg", caption: { tr: "Lansman çekimi", en: "Launch shoot" } }
+             size: "wide" (yatay, iki sütun) | "tall" (dikey, iki satır) | "" (normal). Boşsa otomatik dizilir.
+             Liste boşsa yerinde "Fotoğraf yakında" kutuları görünür. */
+  about: { tr: "", en: "" },
+  team: [
+    { name: "Togay Yalçın Özkaya", role: { tr: "", en: "" }, photo: "" },
+    { name: "Eren Oral",           role: { tr: "", en: "" }, photo: "" }
+  ],
+  bts: [
+    // { src: "assets/bts/01.jpg", caption: { tr: "", en: "" } },
+  ],
+
   /* ---------- SHOWREEL ----------
      src    : showreel video dosyası. Örn: "assets/showreel.mp4"
               (15-40 sn, 1080p, sessiz, döngüye uygun kısa kesitler)
