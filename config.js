@@ -8,8 +8,11 @@ window.VIZI_CONFIG = {
 
   /* ---------- İLETİŞİM ---------- */
   contact: {
-    email: "ozkayatogayyalcin@gmail.com",
-    phone: "+90 533 681 76 51",
+    email: "vizimediaproduction@gmail.com",
+    phones: [                           // her satır bir numara; name boşsa sadece numara görünür
+      { number: "+90 533 681 76 51", name: "Togay Yalçın Özkaya" },
+      { number: "+90 553 379 12 54", name: "Eren Oral" }
+    ],
     whatsapp: "905336817651",          // başında + ve boşluk olmadan
     instagram: "",                      // örn: "https://instagram.com/vizi"  (boşsa gizlenir)
     youtube: "",
