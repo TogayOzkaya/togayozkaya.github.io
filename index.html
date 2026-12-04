@@ -227,51 +227,25 @@ nav a:hover{color:var(--bone);border-color:var(--rec)}
 .ct-links a.big:hover{color:var(--rec);border-color:var(--rec)}
 .ct-links a.big .nm{display:block;margin-top:6px;font-family:var(--mono);font-size:.7rem;font-weight:400;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);word-break:normal}
 .soc{display:flex;gap:10px;flex-wrap:wrap}
-footer{border-top:1px solid var(--line);padding:clamp(48px,7vw,88px) 0 32px}
-.ft{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.8fr);gap:clamp(32px,6vw,96px)}
-.ft-logo{height:22px;width:auto;margin-bottom:22px}
-.ft-name{font-family:var(--display);font-size:clamp(1.25rem,2.2vw,1.7rem);line-height:1.2;margin-bottom:18px;max-width:18ch}
-.ft-ct{display:grid;gap:7px;color:var(--mute);font-size:.92rem;margin-bottom:22px}
-.ft-ct a{transition:color .2s}
-.ft-ct a:hover{color:var(--bone)}
-.ft-ct small{font-family:var(--mono);font-size:.64rem;letter-spacing:.08em;text-transform:uppercase;margin-left:10px;color:#6c7899}
-.ft-nav{display:flex;flex-wrap:wrap;gap:8px}
-.ft-nav a{padding:6px 13px;border:1px solid var(--line);border-radius:99px;font-size:.8rem;color:var(--mute);transition:color .2s,border-color .2s}
-.ft-nav a:hover{color:var(--bone);border-color:var(--bone)}
-.ft-h{display:flex;align-items:center;gap:14px;margin-bottom:22px}
-.ft-h::after{content:"";flex:1;height:1px;background:var(--line)}
-.ft-svc{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}
-.ft-col{border-top:1px solid var(--line);padding-top:16px;position:relative}
-.ft-col::before{content:"";position:absolute;top:-1px;left:0;width:28px;height:2px;background:var(--c)}
-.ft-col .n{font-family:var(--mono);font-size:.7rem;color:var(--c)}
-.ft-col h4{font-family:var(--display);font-weight:500;font-size:.98rem;line-height:1.25;margin:6px 0 12px}
-.ft-col ul{list-style:none;display:grid;gap:8px}
-.ft-col a{font-size:.86rem;color:var(--mute);transition:color .2s}
-.ft-col a:hover{color:var(--c)}
-.mega{position:relative;width:min(100%,980px);margin:clamp(48px,8vw,110px) auto clamp(28px,4vw,48px);user-select:none}
-.mega .sz{display:block;width:100%;height:auto;visibility:hidden}
-.mega .ly{position:absolute;inset:0;-webkit-mask:url(assets/logo-white.png) center/100% 100% no-repeat;mask:url(assets/logo-white.png) center/100% 100% no-repeat}
-.mega .main{background:linear-gradient(to bottom,transparent 46%,rgba(5,12,31,.55)),linear-gradient(90deg,#ff4d2e,#ffb840 30%,#9680ff 65%,#34d6ec);background-size:100% 100%,200% 100%;animation:mgshift 14s ease-in-out infinite alternate}
-.mega .glow{position:absolute;inset:0;filter:blur(38px);opacity:.5;transform:translateY(6%);pointer-events:none}
-.mega .glow .ly{background:linear-gradient(90deg,#ff4d2e,#ffb840 30%,#9680ff 65%,#34d6ec);background-size:200% 100%;animation:mgshift 14s ease-in-out infinite alternate}
-.mega .hi{background:radial-gradient(circle 200px at var(--mx,50%) var(--my,50%),rgba(255,255,255,.6),transparent 70%);opacity:0;transition:opacity .4s}
-.mega:hover .hi{opacity:1}
-@keyframes mgshift{from{background-position:0 0,0 0}to{background-position:0 0,100% 0}}
+footer{border-top:1px solid var(--line);padding:clamp(32px,5vw,56px) 0 28px}
 .foot{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:center;border-top:1px solid var(--line);padding-top:22px}
 .foot img{height:16px;opacity:.9}
+.mega{margin-bottom:clamp(24px,4vw,44px);position:relative}
+.mega>img{opacity:.07}
+.mega img{width:100%;height:auto}
 
 /* ---------- etkileşim katmanı ---------- */
 /* 1 · vizör imleci */
-.vf-blur{position:absolute;inset:0;z-index:1;pointer-events:none;backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);opacity:0;transition:opacity .35s;-webkit-mask-image:radial-gradient(circle 150px at var(--mx,50%) var(--my,50%),transparent 55%,#000 100%);mask-image:radial-gradient(circle 150px at var(--mx,50%) var(--my,50%),transparent 55%,#000 100%)}
+.vf-blur{position:absolute;inset:0;z-index:1;pointer-events:none;backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);opacity:0;transition:opacity .35s;-webkit-mask-image:radial-gradient(circle 375px at var(--mx,50%) var(--my,50%),transparent 55%,#000 100%);mask-image:radial-gradient(circle 375px at var(--mx,50%) var(--my,50%),transparent 55%,#000 100%)}
 .vf.aim .vf-blur{opacity:1}
-.af{position:absolute;z-index:3;left:0;top:0;width:96px;height:68px;margin:-34px 0 0 -48px;pointer-events:none;opacity:0;transition:opacity .25s;font-family:var(--mono);font-size:.62rem;letter-spacing:.1em;color:var(--bone)}
+.af{position:absolute;z-index:3;left:0;top:0;width:240px;height:170px;margin:-85px 0 0 -120px;pointer-events:none;opacity:0;transition:opacity .25s;font-family:var(--mono);font-size:.62rem;letter-spacing:.1em;color:var(--bone)}
 .vf.aim .af{opacity:1}
-.af i{position:absolute;width:14px;height:14px;border:1.5px solid var(--bone);transition:border-color .2s}
+.af i{position:absolute;width:26px;height:26px;border:2px solid var(--bone);transition:border-color .2s}
 .af i:nth-child(1){top:0;left:0;border-right:0;border-bottom:0}
 .af i:nth-child(2){top:0;right:0;border-left:0;border-bottom:0}
 .af i:nth-child(3){bottom:0;left:0;border-right:0;border-top:0}
 .af i:nth-child(4){bottom:0;right:0;border-left:0;border-top:0}
-.af b{position:absolute;left:50%;top:50%;width:4px;height:4px;margin:-2px;border-radius:50%;background:var(--rec)}
+.af b{position:absolute;left:50%;top:50%;width:6px;height:6px;margin:-3px;border-radius:50%;background:var(--rec)}
 .af span{position:absolute;top:100%;left:0;margin-top:6px;white-space:nowrap;text-shadow:0 1px 6px rgba(0,0,0,.7)}
 .af.lock i{border-color:#7dffa1}
 /* 2 · hizmet önizlemesi */
@@ -312,6 +286,9 @@ html.cc input,html.cc textarea,html.cc select{cursor:text!important}
 .steps.js .step::before{background:var(--mute)}
 .steps.js .step.lit::before{background:var(--rec);box-shadow:0 0 0 4px rgba(255,77,46,.18)}
 /* 9 · dev logo el feneri */
+.mega .lit{position:absolute;inset:0;opacity:0;transition:opacity .4s;-webkit-mask-image:radial-gradient(circle 190px at var(--mx,50%) var(--my,50%),#000 0,rgba(0,0,0,.35) 45%,transparent 75%);mask-image:radial-gradient(circle 190px at var(--mx,50%) var(--my,50%),#000 0,rgba(0,0,0,.35) 45%,transparent 75%)}
+.mega .lit img{opacity:.9}
+.mega:hover .lit{opacity:1}
 /* 10 · klaket */
 .wz{position:relative}
 .clap{position:absolute;inset:0;z-index:5;display:grid;place-items:center;background:rgba(10,22,51,.88);pointer-events:none;animation:clapbg 1.8s ease forwards}
@@ -331,8 +308,6 @@ html.cc input,html.cc textarea,html.cc select{cursor:text!important}
   .svc-row .go{grid-row:1;grid-column:3}
   .steps{grid-template-columns:1fr 1fr}
   .vis-in,.ct{grid-template-columns:1fr}
-  .ft{grid-template-columns:1fr}
-  .ft-svc{grid-template-columns:1fr 1fr}
   .hero-top{grid-template-columns:1fr}
   .hero h1{font-size:clamp(1.9rem,8vw,3.6rem)}
   .ps{max-width:520px;margin:0 auto}
@@ -478,31 +453,9 @@ html.cc input,html.cc textarea,html.cc select{cursor:text!important}
 
 <footer>
   <div class="wrap">
-    <div class="ft">
-      <div class="ft-l">
-        <img class="ft-logo" src="assets/logo-white.png" alt="VİZİ" width="77" height="22">
-        <p class="ft-name" data-i="ft_name"></p>
-        <div class="ft-ct" id="ftCt"></div>
-        <nav class="ft-nav" aria-label="Alt menü">
-          <a href="#services" data-i="nav_services"></a>
-          <a href="#work" data-i="nav_work"></a>
-          <a href="#process" data-i="nav_process"></a>
-          <a href="#vision" data-i="nav_vision"></a>
-          <a href="#quote" data-i="nav_cta"></a>
-        </nav>
-      </div>
-      <div class="ft-r">
-        <span class="mono ft-h" data-i="ft_services"></span>
-        <div class="ft-svc" id="ftSvc"></div>
-      </div>
-    </div>
-    <div class="mega" aria-hidden="true">
-      <img class="sz" src="assets/logo-white.png" alt="">
-      <div class="glow"><div class="ly"></div></div>
-      <div class="ly main"></div>
-      <div class="ly hi"></div>
-    </div>
+    <div class="mega" aria-hidden="true"><img src="assets/logo-white.png" alt=""><div class="lit"><img src="assets/logo-white.png" alt=""></div></div>
     <div class="foot">
+      <img src="assets/logo-white.png" alt="VİZİ" width="56" height="16">
       <span class="mono" data-i="foot"></span>
       <a class="mono" href="#top" data-i="foot_top"></a>
     </div>
@@ -541,7 +494,7 @@ tr:{
  hero_sub:"VİZİ; tanıtım, reklam ve etkinlik çekimlerini sosyal medya yönetimiyle tek ekipte buluşturan bir görsel iletişim stüdyosu.",
  hero_btn1:"Çalışmalarımız", hero_btn2:"Projeni anlat",
  ph_note:"Showreel burada oynayacak", snd_on:"Sesi aç", snd_off:"Sesi kapat",
- ps_logo:"Vizyonu görünür kılıyoruz", ps_aria:"Sıradaki hizmeti göster", ps_hint:"Noktaların üzerinde gezin · tıklayınca sıradakine geçer", cur_watch:"İzle", cur_click:"Tıkla", ft_name:"Video prodüksiyon ve sosyal medya stüdyosu", ft_services:"Hizmetlerimiz",
+ ps_logo:"Vizyonu görünür kılıyoruz", ps_aria:"Sıradaki hizmeti göster", ps_hint:"Noktaların üzerinde gezin · tıklayınca sıradakine geçer", cur_watch:"İzle", cur_click:"Tıkla",
  svc_eyebrow:"Hizmetler", svc_title:"Fikirden yayına, tek ekip.",
  svc_note:"Bir hizmete tıklayın, teklif formu o seçimle açılsın.",
  svc:[
@@ -587,7 +540,7 @@ tr:{
  e1:"Lütfen en az bir hizmet seçin.", e3:"Adınızı ve en az bir iletişim bilgisi girin.", e3b:"E-posta adresi geçerli görünmüyor.",
  m_hi:"Merhaba VİZİ, teklif almak istiyorum.", m_svc:"Hizmetler", m_goal:"Amaç", m_bud:"Bütçe", m_time:"Zamanlama", m_note:"Not", m_name:"Ad", m_comp:"Firma", m_mail:"E-posta", m_tel:"Telefon", m_sub:"Teklif talebi",
  ct_title:"Bir sonraki çekimi konuşalım.",
- foot:"© 2026 VİZİ", foot_top:"Yukarı ↑"
+ foot:"© 2026 VİZİ Prodüksiyon · Tüm hakları saklıdır", foot_top:"Yukarı ↑"
 },
 en:{
  nav_services:"Services", nav_work:"Work", nav_process:"Process", nav_vision:"Vision", nav_contact:"Contact", nav_cta:"Get a quote",
@@ -596,7 +549,7 @@ en:{
  hero_sub:"VİZİ is a visual communication studio that brings promo, advertising and event filming together with social media management in one team.",
  hero_btn1:"Our work", hero_btn2:"Tell us your project",
  ph_note:"Showreel plays here", snd_on:"Sound on", snd_off:"Sound off",
- ps_logo:"We make vision visible", ps_aria:"Show the next service", ps_hint:"Move over the dots · click for the next one", cur_watch:"Watch", cur_click:"Click", ft_name:"Video production and social media studio", ft_services:"Our services",
+ ps_logo:"We make vision visible", ps_aria:"Show the next service", ps_hint:"Move over the dots · click for the next one", cur_watch:"Watch", cur_click:"Click",
  svc_eyebrow:"Services", svc_title:"Idea to publish, one team.",
  svc_note:"Click a service and the quote form opens with it selected.",
  svc:[
@@ -642,7 +595,7 @@ en:{
  e1:"Please pick at least one service.", e3:"Enter your name and at least one way to contact you.", e3b:"The email address doesn't look valid.",
  m_hi:"Hello VİZİ, I would like to get a quote.", m_svc:"Services", m_goal:"Goal", m_bud:"Budget", m_time:"Timing", m_note:"Note", m_name:"Name", m_comp:"Company", m_mail:"Email", m_tel:"Phone", m_sub:"Quote request",
  ct_title:"Let's talk about your next shoot.",
- foot:"© 2026 VİZİ", foot_top:"Top ↑"
+ foot:"© 2026 VİZİ Production · All rights reserved", foot_top:"Top ↑"
 }};
 
 /* ===================== YARDIMCILAR ===================== */
@@ -1184,24 +1137,6 @@ function renderContact(){
   if(soc.children.length) box.append(soc);
 }
 
-/* ===================== ALT BİLGİ ===================== */
-const SVC_COL = ["#ff4d2e","#ffb840","#9680ff","#34d6ec"];
-function renderFooter(){
-  const c=$("#ftCt"), s=$("#ftSvc"); if(!c||!s) return;
-  c.textContent="";
-  if(CT.email) c.append(el("a",{href:"mailto:"+CT.email,text:CT.email}));
-  const phones = Array.isArray(CT.phones) ? CT.phones : (CT.phone ? [{number:CT.phone}] : []);
-  phones.forEach(p=>{ if(p && p.number) c.append(el("a",{href:"tel:"+p.number.replace(/\s/g,"")},[ p.number, p.name ? el("small",{text:p.name}) : "" ])); });
-  s.textContent="";
-  T().svc.forEach((x,i)=>{
-    s.append(el("div",{class:"ft-col",style:"--c:"+SVC_COL[i%4]},[
-      el("span",{class:"n",text:"0"+(i+1)}),
-      el("h4",{text:x.t}),
-      el("ul",{}, x.tags.map(t=> el("li",{},[ el("a",{href:"#services",text:t}) ])))
-    ]));
-  });
-}
-
 /* ===================== ETKİLEŞİMLER ===================== */
 const FINE = matchMedia("(hover:hover) and (pointer:fine)").matches && !reduce;
 const lerp = (a,b,f)=> a+(b-a)*f;
@@ -1453,7 +1388,7 @@ function applyLang(){
   document.documentElement.lang = lang;
   $$("[data-i]").forEach(n=>{ const v=T()[n.getAttribute("data-i")]; if(typeof v==="string") n.textContent=v; });
   $$(".lang button").forEach(b=> b.setAttribute("aria-pressed", String(b.dataset.lang===lang)));
-  renderMarquee(); renderServices(); renderFilters(); renderGrid(); renderProcess(); renderEq(); renderWizard(); renderContact(); renderFooter();
+  renderMarquee(); renderServices(); renderFilters(); renderGrid(); renderProcess(); renderEq(); renderWizard(); renderContact();
   if(phNote) phNote.textContent = T().ph_note;
   if(PS) PS.caption();
   if(SVCPV) SVCPV.rebuild();
