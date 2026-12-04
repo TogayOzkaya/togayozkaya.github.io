@@ -299,6 +299,42 @@ html.cc input,html.cc textarea,html.cc select{cursor:text!important}
 @keyframes clapbg{0%,72%{opacity:1}100%{opacity:0}}
 @media (hover:none),(pointer:coarse){.af,.vf-blur,.svc-pv,.cur{display:none}}
 
+/* ---------- mobil etkileşimler ---------- */
+/* M1 · dokun-odakla vizör */
+.vf-tblur{position:absolute;inset:0;z-index:1;pointer-events:none;backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);opacity:0;transition:opacity .4s;-webkit-mask-image:radial-gradient(circle 120px at var(--tx,50%) var(--ty,50%),transparent 55%,#000 100%);mask-image:radial-gradient(circle 120px at var(--tx,50%) var(--ty,50%),transparent 55%,#000 100%)}
+.vf.taim .vf-tblur{opacity:1}
+.taf{position:absolute;z-index:3;left:50%;top:50%;width:104px;height:104px;margin:-52px 0 0 -52px;border:1.5px solid #ffd23e;pointer-events:none;opacity:0;font-family:var(--mono);font-size:.6rem;letter-spacing:.1em;color:#ffd23e;transition:border-color .2s,color .2s}
+.taf span{position:absolute;top:100%;left:0;margin-top:6px;white-space:nowrap;text-shadow:0 1px 6px rgba(0,0,0,.7)}
+.taf.go{animation:taf 3.2s ease forwards}
+.taf.lock{border-color:#7dffa1;color:#7dffa1}
+@keyframes taf{0%{opacity:0;transform:scale(1.5)}8%{opacity:1;transform:scale(1)}14%{opacity:.25}20%{opacity:1}26%{opacity:.25}32%,85%{opacity:1}100%{opacity:0}}
+/* M3 · uzun basınca önizleme */
+.card{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
+.peek{position:fixed;inset:0;z-index:120;display:grid;place-items:center;padding:var(--gut);background:rgba(3,8,22,.72);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);opacity:0;transition:opacity .2s;pointer-events:none}
+.peek.on{opacity:1}
+.peek .card{width:100%;max-width:520px;transform:scale(.9);transition:transform .3s cubic-bezier(.2,.7,.2,1);box-shadow:0 30px 80px rgba(0,0,0,.6)}
+.peek.on .card{transform:scale(1)}
+.peek .card .arr{opacity:1;transform:none}
+/* M4 · ekranın ortasına gelen */
+.card.center{box-shadow:0 0 0 1px rgba(238,242,251,.35)}
+.card.center .arr{opacity:1;transform:none}
+.svc-row.center{background:var(--surf);padding-left:26px}
+.svc-row.center .go{background:var(--rec);border-color:var(--rec);transform:rotate(-45deg)}
+.grid-count{display:none;margin-top:14px;text-align:center}
+/* M5 · REC zaman çubuğu */
+.recbar{position:fixed;left:0;right:0;top:0;height:2px;z-index:70;pointer-events:none}
+.recbar b{display:block;height:100%;background:var(--rec);transform-origin:left;transform:scaleX(0);box-shadow:0 0 8px rgba(255,77,46,.8)}
+.recpill{position:fixed;top:78px;right:12px;z-index:70;display:flex;gap:7px;align-items:center;padding:5px 10px;border-radius:99px;background:rgba(5,12,31,.72);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border:1px solid var(--line);font-family:var(--mono);font-size:.62rem;letter-spacing:.08em;color:var(--bone);opacity:0;transform:translateY(-6px);transition:opacity .3s,transform .3s;pointer-events:none;font-variant-numeric:tabular-nums}
+.recpill.on{opacity:1;transform:none}
+.recpill i{width:7px;height:7px;border-radius:50%;background:var(--rec);animation:blink 1.4s steps(2,jump-none) infinite}
+/* M6 · akıllı teklif çubuğu */
+.mbar{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:80;display:flex;gap:8px;padding:8px;border-radius:99px;background:rgba(10,22,51,.88);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid var(--line);transform:translateY(160%);transition:transform .35s cubic-bezier(.2,.7,.2,1);box-shadow:0 12px 40px rgba(0,0,0,.45)}
+.mbar.on{transform:none}
+.mbar .btn{flex:1;justify-content:center}
+@media(min-width:901px){.mbar{display:none}}
+/* M9 · eğince aydınlanan logo */
+.mega.gyro .lit{opacity:1}
+
 /* ---------- responsive ---------- */
 @media(max-width:900px){
   nav{display:none}
@@ -313,6 +349,11 @@ html.cc input,html.cc textarea,html.cc select{cursor:text!important}
   .ps{max-width:520px;margin:0 auto}
 }
 @media(max-width:640px){
+  .grid{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;margin:0 calc(var(--gut) * -1);padding:4px var(--gut) 8px;scrollbar-width:none;overscroll-behavior-x:contain}
+  .grid::-webkit-scrollbar{display:none}
+  .grid .card{flex:0 0 84%;scroll-snap-align:center}
+  .grid .empty{flex:1}
+  .grid-count{display:block}
   .steps{grid-template-columns:1fr}
   .fields{grid-template-columns:1fr}
   .wz-tab span{display:none}
@@ -405,6 +446,7 @@ html.cc input,html.cc textarea,html.cc select{cursor:text!important}
         <div class="filters" id="filters" role="group" aria-label="Filtre"></div>
       </div>
       <div class="grid" id="grid"></div>
+      <div class="grid-count mono" id="gridCount" aria-hidden="true"></div>
     </div>
   </section>
 
@@ -726,7 +768,7 @@ const PS = (function(){
   if(!stage || !cv || !cv.getContext) return null;
   const ctx = cv.getContext("2d");
   const G = 240, DUR = 4600;
-  let W=0,H=0,S=0,cx=0,cy=0,K=0,cur=0,timer=0,last=0,rz=0,mouse=null,inView=true;
+  let W=0,H=0,S=0,cx=0,cy=0,K=0,cur=0,timer=0,last=0,rz=0,mouse=null,inView=true,TX=0,TY=0,tgx=0,tgy=0;
   let parts=[], shapes=[];
   /* her şeklin rengi: [ana renk, ikincil ton] — sıra: logo, tanıtım, reklam, etkinlik, sosyal medya */
   const PAL = [
@@ -846,11 +888,13 @@ const PS = (function(){
   }
   function physics(t,dt){
     const R=Math.max(60,S*0.5), R2=R*R, RG=R*1.5, RG2=RG*RG;
+    TX+=(tgx-TX)*.08; TY+=(tgy-TY)*.08;
     for(const p of parts){
       let tx,ty;
       if(p.ring){ p.a+=p.sp*dt; [tx,ty]=ringPos(p); }
       else { tx=p.tx+p.ox+Math.sin(t*0.0011+p.a)*1.2; ty=p.ty+p.oy+Math.cos(t*0.0013+p.a)*1.2; }
       p.vx+=(tx-p.x)*0.035; p.vy+=(ty-p.y)*0.035;
+      if(TX||TY){ const k=p.ring?2.2:1.4; p.vx+=TX*k; p.vy+=TY*k; }
       let hT=0;
       if(mouse){
         const dx=p.x-mouse.x, dy=p.y-mouse.y, d2=dx*dx+dy*dy;
@@ -894,9 +938,18 @@ const PS = (function(){
     }
     requestAnimationFrame(loop);
   }
+  function burst(x,y){
+    const RB=Math.max(90,S*1.1);
+    for(const p of parts){
+      const dx=p.x-x, dy=p.y-y, d=Math.sqrt(dx*dx+dy*dy)||0.01;
+      if(d<RB){ const f=(1-d/RB)*16; p.vx+=dx/d*f; p.vy+=dy/d*f; p.h=Math.min(1,p.h+(1-d/RB)); }
+    }
+  }
+  function tilt(x,y){ tgx=x; tgy=y; }
   function point(e){ const r=cv.getBoundingClientRect(); mouse={x:e.clientX-r.left, y:e.clientY-r.top}; }
   stage.addEventListener("pointermove", point);
   stage.addEventListener("pointerdown", point);
+  stage.addEventListener("pointerdown", e=>{ if(e.pointerType!=="mouse"){ const r=cv.getBoundingClientRect(); burst(e.clientX-r.left, e.clientY-r.top); } });
   stage.addEventListener("pointerleave", ()=>{ mouse=null; });
   stage.addEventListener("pointercancel", ()=>{ mouse=null; });
   stage.addEventListener("pointerup", e=>{ if(e.pointerType!=="mouse") mouse=null; });
@@ -908,7 +961,7 @@ const PS = (function(){
     resize(); caption();
     if(reduce) snap(); else requestAnimationFrame(loop);
   });
-  return { caption, go };
+  return { caption, go, tilt, burst };
 })();
 
 /* ===================== MARQUEE ===================== */
@@ -1383,6 +1436,172 @@ function clapEl(){
   return w;
 }
 
+/* ===================== MOBİL ETKİLEŞİMLER ===================== */
+const COARSE = matchMedia("(hover:none) and (pointer:coarse)").matches && !reduce;
+let MBAR = null;
+
+/* M1 · dokun-odakla vizör: showreel'e dokunulan yere odak karesi */
+(function(){
+  if(!COARSE) return;
+  const tb=el("div",{class:"vf-tblur","aria-hidden":"true"}), taf=el("div",{class:"taf","aria-hidden":"true"},[el("span")]);
+  vf.append(tb,taf);
+  const lab=taf.querySelector("span"); let t1=0, t2=0;
+  vf.addEventListener("click", e=>{
+    if(e.target.closest(".snd")) return;
+    const r=vf.getBoundingClientRect(), x=e.clientX-r.left, y=e.clientY-r.top;
+    vf.style.setProperty("--tx",x.toFixed(0)+"px"); vf.style.setProperty("--ty",y.toFixed(0)+"px");
+    taf.style.left=x.toFixed(0)+"px"; taf.style.top=y.toFixed(0)+"px";
+    lab.textContent="AF · "+(0.8+clamp(1-y/r.height,0,1)*7.2).toFixed(1)+"m";
+    taf.classList.remove("go","lock"); void taf.offsetWidth; taf.classList.add("go");
+    vf.classList.add("taim");
+    clearTimeout(t1); clearTimeout(t2);
+    t1=setTimeout(()=>{ taf.classList.add("lock"); if(navigator.vibrate) navigator.vibrate(12); },700);
+    t2=setTimeout(()=>{ vf.classList.remove("taim"); },3200);
+  });
+})();
+
+/* M3 · çalışma kartına uzun basınca büyük önizleme */
+(function(){
+  if(!COARSE) return;
+  const grid=$("#grid"); let tm=0, sx=0, sy=0, peek=null, suppress=false;
+  function open(card){
+    tm=0;
+    peek=el("div",{class:"peek","aria-hidden":"true"});
+    const c=card.cloneNode(true); c.classList.remove("center","play"); c.removeAttribute("aria-label"); c.tabIndex=-1;
+    peek.append(c); document.body.append(peek);
+    const v=c.querySelector("video");
+    if(v){ v.muted=true; c.classList.add("play"); const pr=v.play(); if(pr&&pr.catch) pr.catch(()=>{}); }
+    requestAnimationFrame(()=>{ if(peek) peek.classList.add("on"); });
+    if(navigator.vibrate) navigator.vibrate(10);
+    suppress=true;
+  }
+  function close(){ if(!peek) return; const p=peek; peek=null; p.classList.remove("on"); setTimeout(()=>p.remove(),250); }
+  grid.addEventListener("pointerdown", e=>{
+    if(e.pointerType==="mouse") return;
+    suppress=false;
+    const card=e.target.closest(".card"); if(!card) return;
+    sx=e.clientX; sy=e.clientY; clearTimeout(tm); tm=setTimeout(()=>open(card),380);
+  });
+  grid.addEventListener("pointermove", e=>{ if(tm && (Math.abs(e.clientX-sx)>10 || Math.abs(e.clientY-sy)>10)){ clearTimeout(tm); tm=0; } });
+  ["pointerup","pointercancel"].forEach(t=> addEventListener(t, ()=>{ clearTimeout(tm); tm=0; close(); }));
+  grid.addEventListener("click", e=>{ if(suppress){ e.preventDefault(); e.stopPropagation(); suppress=false; } }, true);
+  grid.addEventListener("contextmenu", e=>{ if(e.target.closest(".card")) e.preventDefault(); });
+})();
+
+/* M4 · kaydırırken ekranın ortasına gelen kart oynar, hizmet satırı vurgulanır */
+(function(){
+  if(!COARSE) return;
+  const grid=$("#grid"), list=$("#svcList"), cnt=$("#gridCount");
+  let cardOn=null, rowOn=null, q=false;
+  function pick(){
+    q=false;
+    const vh=innerHeight, mid=vh/2;
+    let best=null, bd=1e9;
+    for(const r of list.children){
+      const b=r.getBoundingClientRect(); if(b.bottom<0 || b.top>vh) continue;
+      const d=Math.abs(b.top+b.height/2-mid); if(d<bd){ bd=d; best=r; }
+    }
+    if(best && bd>vh*0.3) best=null;
+    if(best!==rowOn){ if(rowOn) rowOn.classList.remove("center"); rowOn=best; if(best) best.classList.add("center"); }
+    const cards=[...grid.querySelectorAll(".card")];
+    const gr=grid.getBoundingClientRect(), car=grid.scrollWidth>grid.clientWidth+4;
+    let bc=null, bcd=1e9, idx=0, near=0, nd=1e9;
+    cards.forEach((c,i)=>{
+      const b=c.getBoundingClientRect(); let d;
+      if(car){
+        const hd=Math.abs(b.left+b.width/2-(gr.left+gr.width/2)); if(hd<nd){ nd=hd; near=i; }
+        if(gr.bottom<vh*0.15 || gr.top>vh*0.85) return; d=hd;
+      } else {
+        if(b.bottom<0 || b.top>vh) return; d=Math.abs(b.top+b.height/2-mid); if(d<nd){ nd=d; near=i; } if(d>vh*0.32) return;
+      }
+      if(d<bcd){ bcd=d; bc=c; idx=i; }
+    });
+    if(bc!==cardOn){
+      if(cardOn){ cardOn.classList.remove("center","play"); const v=cardOn.querySelector("video"); if(v) v.pause(); }
+      cardOn=bc;
+      if(bc){ bc.classList.add("center"); const v=bc.querySelector("video"); if(v){ bc.classList.add("play"); const pr=v.play(); if(pr&&pr.catch) pr.catch(()=>{}); } }
+    }
+    if(cnt) cnt.textContent = cards.length>1 ? "← "+((bc?idx:near)+1)+" / "+cards.length+" →" : "";
+  }
+  const req=()=>{ if(!q){ q=true; requestAnimationFrame(pick); } };
+  addEventListener("scroll", req, {passive:true});
+  grid.addEventListener("scroll", req, {passive:true});
+  addEventListener("resize", req);
+  new MutationObserver(()=>{ cardOn=null; req(); }).observe(grid,{childList:true});
+  new MutationObserver(()=>{ rowOn=null; req(); }).observe(list,{childList:true});
+  req();
+})();
+
+/* M5 · sayfa kaydırıldıkça dolan REC zaman çubuğu */
+(function(){
+  if(!COARSE) return;
+  const b=el("b"), bar=el("div",{class:"recbar","aria-hidden":"true"},[b]);
+  const sp=el("span"), pill=el("div",{class:"recpill","aria-hidden":"true"},[el("i"), sp]);
+  document.body.append(bar,pill);
+  const TOTAL=150; let hide=0, q=false;
+  function upd(){
+    q=false;
+    const max=document.documentElement.scrollHeight-innerHeight, p=max>0 ? clamp(scrollY/max,0,1) : 0;
+    b.style.transform="scaleX("+p.toFixed(4)+")";
+    const s=p*TOTAL;
+    sp.textContent="REC "+pad(Math.floor(s/3600))+":"+pad(Math.floor(s/60)%60)+":"+pad(Math.floor(s)%60)+":"+pad(Math.floor((s%1)*25));
+  }
+  addEventListener("scroll", ()=>{
+    if(!q){ q=true; requestAnimationFrame(upd); }
+    pill.classList.add("on"); clearTimeout(hide); hide=setTimeout(()=>pill.classList.remove("on"),1200);
+  }, {passive:true});
+  upd();
+})();
+
+/* M6 · yukarı kaydırınca alttan çıkan teklif / WhatsApp çubuğu */
+(function(){
+  const mq=matchMedia("(max-width:900px)");
+  const bar=el("div",{class:"mbar"}); document.body.append(bar);
+  function render(){
+    bar.textContent="";
+    bar.append(el("a",{class:"btn solid sm",href:"#quote",text:T().nav_cta}));
+    if(CT.whatsapp) bar.append(el("a",{class:"btn ghost sm",href:"https://wa.me/"+CT.whatsapp+"?text="+encodeURIComponent(T().m_hi),target:"_blank",rel:"noopener",text:"WhatsApp"}));
+  }
+  const zones=[$("#quote"),$("#contact")];
+  let lastY=scrollY, q=false;
+  function upd(){
+    q=false;
+    const y=scrollY, dy=y-lastY; lastY=y;
+    if(!mq.matches){ bar.classList.remove("on"); return; }
+    const inZone=zones.some(z=>{ if(!z) return false; const r=z.getBoundingClientRect(); return r.top<innerHeight*0.9 && r.bottom>innerHeight*0.1; });
+    if(y<420 || inZone) bar.classList.remove("on");
+    else if(dy<-4) bar.classList.add("on");
+    else if(dy>4) bar.classList.remove("on");
+  }
+  addEventListener("scroll", ()=>{ if(!q){ q=true; requestAnimationFrame(upd); } }, {passive:true});
+  MBAR = render;
+})();
+
+/* M8 + M9 · telefonu eğince parçacıklar akar, alttaki logo aydınlanır */
+(function(){
+  if(!COARSE || !("DeviceOrientationEvent" in window)) return;
+  const mega=$(".mega"); let on=false;
+  function handle(e){
+    if(e.gamma==null) return;
+    const gx=clamp(e.gamma/30,-1,1), gy=clamp(((e.beta==null?45:e.beta)-45)/30,-1,1);
+    if(PS && PS.tilt) PS.tilt(gx,gy);
+    if(mega){
+      mega.classList.add("gyro");
+      const r=mega.getBoundingClientRect();
+      mega.style.setProperty("--mx",((0.5+gx*0.5)*r.width).toFixed(0)+"px");
+      mega.style.setProperty("--my",((0.5+gy*0.5)*r.height).toFixed(0)+"px");
+    }
+  }
+  function start(){ if(on) return; on=true; addEventListener("deviceorientation", handle); }
+  const D=window.DeviceOrientationEvent;
+  start(); /* izin gerekmeyen telefonlarda (çoğu Android) hemen çalışır */
+  if(typeof D.requestPermission==="function"){
+    /* iPhone: izin yalnızca dokunuşla istenebilir; ilk dokunuşta sorulur */
+    const ask=()=>{ D.requestPermission().catch(()=>{}); };
+    [$("#ps"), mega].forEach(n=>{ if(n) n.addEventListener("click", ask, {once:true}); });
+  }
+})();
+
 /* ===================== DİL ===================== */
 function applyLang(){
   document.documentElement.lang = lang;
@@ -1393,6 +1612,7 @@ function applyLang(){
   if(PS) PS.caption();
   if(SVCPV) SVCPV.rebuild();
   if(PROC) PROC();
+  if(MBAR) MBAR();
   if(vf._snd) vf._snd();
   if(modal.classList.contains("open")) $("#mClose").setAttribute("aria-label",T().close);
 }
