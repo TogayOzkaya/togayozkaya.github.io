@@ -693,11 +693,11 @@ const PS = (function(){
       for(let i=0;i<10;i++){ const r=i%2?40:96, a=-Math.PI/2+i*Math.PI/5; g.lineTo(120+Math.cos(a)*r,128+Math.sin(a)*r); }
       g.closePath(); g.stroke();
     },
-    g=>{ /* sosyal medya: kalp */
-      g.beginPath(); g.moveTo(120,198);
-      g.bezierCurveTo(40,142,22,106,36,74); g.bezierCurveTo(52,38,104,36,120,74);
-      g.bezierCurveTo(136,36,188,38,204,74); g.bezierCurveTo(218,106,200,142,120,198);
-      g.closePath(); g.stroke();
+    g=>{ /* sosyal medya: @ */
+      g.beginPath(); g.arc(118,120,30,0,7); g.stroke();
+      g.beginPath(); g.moveTo(150,88); g.lineTo(150,132);
+      g.bezierCurveTo(150,166,202,164,202,120);
+      g.arc(120,120,82,0,0.3*Math.PI,true); g.stroke();
     }
   ];
   function buildShapes(done){
