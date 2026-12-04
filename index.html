@@ -234,6 +234,8 @@ footer{border-top:1px solid var(--line);padding:clamp(32px,5vw,56px) 0 28px}
 .mega>img{opacity:.07}
 .mega img{width:100%;height:auto}
 
+h2 .dot{color:var(--rec)}
+
 /* ---------- biz kimiz ---------- */
 .about-in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(28px,6vw,96px);align-items:start;margin-bottom:clamp(56px,9vw,112px)}
 .about-in h2{margin-top:14px}
@@ -1741,7 +1743,11 @@ let MBAR = null;
 /* ===================== DİL ===================== */
 function applyLang(){
   document.documentElement.lang = lang;
-  $$("[data-i]").forEach(n=>{ const v=T()[n.getAttribute("data-i")]; if(typeof v==="string") n.textContent=v; });
+  $$("[data-i]").forEach(n=>{
+    const v=T()[n.getAttribute("data-i")]; if(typeof v!=="string") return;
+    if(n.tagName==="H2" && v.endsWith(".")){ n.textContent=v.slice(0,-1); n.append(el("span",{class:"dot",text:"."})); }
+    else n.textContent=v;
+  });
   $$(".lang button").forEach(b=> b.setAttribute("aria-pressed", String(b.dataset.lang===lang)));
   renderMarquee(); renderServices(); renderFilters(); renderGrid(); renderProcess(); renderEq(); renderAbout(); renderWizard(); renderContact();
   if(phNote) phNote.textContent = T().ph_note;
